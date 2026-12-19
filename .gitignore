@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+Maths/stage*/plots/
+Maths/stage6_hpeq_design/output/
+Maths/stage7_validation/output/
+signals/
+raw_hptf/

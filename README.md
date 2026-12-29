@@ -5,6 +5,19 @@ The study compared how listeners judge mismatched virtual reverberation through 
 
 ![Measured response, EQ filter and corrected result for the DT770, left ear](docs/hpeq_dt770_left.png)
 
+## At a glance
+
+```mermaid
+flowchart LR
+  M[Measure headphone] --> D[Get impulse response]
+  D --> Q[Check quality]
+  Q --> A[Average]
+  A --> E[Design EQ filter]
+  E --> V[Check result]
+```
+
+**Quick start:** the averages of 7 headphones are included, so you can start at "Design EQ filter" (stage 6), then "Check result" (stage 7). The commands are below.
+
 ## Pipeline
 I measured each headphone on a KEMAR dummy head with exponential sine sweeps, several times with the headphone reseated, and then:
 

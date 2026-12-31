@@ -16,9 +16,10 @@ flowchart LR
   E --> V[Check result]
 ```
 
-**Quick start:** the averages of 7 headphones are included, so you can start at "Design EQ filter" (stage 6), then "Check result" (stage 7). The commands are below.
+**Quick start:** the averages of 7 headphones are included, so you can start at "Design EQ filter" (stage 6), then "Check result" (stage 7). The commands are under “All steps”.
 
-## Pipeline
+<details><summary><b>All steps and how to run them</b></summary>
+
 I measured each headphone on a KEMAR dummy head with exponential sine sweeps, several times with the headphone reseated, and then:
 
 | Stage | Script | What it does |
@@ -37,7 +38,10 @@ cd Maths/stage6_hpeq_design && python design_hpeq.py
 cd ../stage7_validation && python validate_hpeq.py
 ```
 
-## Iterating by listening, not only by the plot
+</details>
+
+<details><summary><b>Why the first filters failed by ear, and what the thesis finally used</b></summary>
+
 The stage 6 filters measured well, but in a controlled listening check they produced audible artefacts that disappeared as soon as the EQ was switched off. The later stages are the redesign that followed. Each one was kept separate, so its evidence is preserved:
 
 | Stage | Idea | Outcome |
@@ -52,13 +56,18 @@ The stage 6 filters measured well, but in a controlled listening check they prod
 
 Each stage has a README and a report in `reports/`. Stages 11 to 14b were written inside the lab project and expect its renderer layout and test signals (`binsim_rs/signals`), which aren't included, so here they're documentation rather than runnable code.
 
-## Changing the reverberation time (MATLAB)
+</details>
+
+<details><summary><b>Changing the reverberation time (MATLAB)</b></summary>
+
 `rt_modification/` holds the scripts that built the room conditions of the listening test. They re-synthesise the late reverberation of measured binaural room impulse responses and scale its reverberation time, following the method of Schneiderwind et al. 2026: the measured original, a synthesised original, and four target reverberation times from 0.4 to 1.8 s.
 - `modify_brir_rt_RTCORR.m`, `modify_brir_rt_GATE6_RTCORR.m`: the reverberation-time scaling for one impulse response
 - `generate_rt_filters_Sem_line_front_RTCORR.m`: builds the filter database for all listening positions and conditions
 - `rtcorr_env.m`: resolves the project paths
 
 They call helper functions and a binaural noise asset from the lab's shared code, which aren't included, so they document the method rather than run on their own.
+
+</details>
 
 ## Context
 - **Thesis:** *Investigating the Influence of Headphone Transparency on Perceptual Mismatch in Audio Augmented Reality*, TU Ilmenau, 2026.
